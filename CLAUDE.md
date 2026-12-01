@@ -20,7 +20,7 @@ Caminho escolhido:
 - [x] PsyQ identificada: **4.7**. 430 funções nomeadas em `symbol_addrs.txt`; cada objeto da lib virou um `.s` próprio em `asm/psyq/`.
 - [x] Compilador identificado: **GCC 2.8.1 + maspsx**, `-O2`, `-G8` (ou 4) no EXE.
 - [x] C no build: o código do jogo do EXE é `src/main.c` (C + `INCLUDE_ASM`); cada overlay é `src/ovl/<NOME>.c` (`-G0`). Tudo compilado pelo `make` e batendo.
-- [ ] Decompilação (2026-12-01): EXE **275 de 347** (79%); overlays **2318 de 3292** (70.4%). Total **2593 de 3639 (71.3%)**.
+- [ ] Decompilação (2026-12-01): EXE **275 de 347** (79%); overlays **2320 de 3292** (70.5%). Total **2595 de 3639 (71.3%)**.
 
 ## Repositório `~/dw3-decomp`
 - `sles_049.36.yaml`: config do splat do EXE. gp real = `0x8005CB50` (definido pelo código de entrada; o cabeçalho diz 0). Precisa de `ld_align_section_vram_end: False` e `ld_align_segment_vram_end: False`, senão o linker insere padding e o binário não bate.
@@ -125,6 +125,7 @@ Como validei: os alvos de `jal` internos caem em prólogos de função (`addiu s
 - Laço de janelas com `i/2` e `i%2` nas coordenadas: `(s16)((i % 2) * K + X), (s16)((i / 2) * 14 + Y)`; `b = f(); q = (u8 *)w + (i * 4 + 0x18); *(u8 **)(q + 0x48) = b;` quando o original soma o índice antes (STCRDSHP `func_8008300C`, STGDGLAB `func_80085470`).
 - Família WSTAG de 164 instruções (`0x14C`, `0x290`, `func_800A5F40`/`func_800A6060`): resolvida na WSTAG735 e propagada pelo `fuzzyprop` para 736/745/746/750/800/810/815/820/310/311. A variante de três animações (WSTAG750/225/925 `func_800A5EF0`) usa `*(Rec18 **)(o + k * 8 + 0x58) = r;` (o ponteiro anda junto com `k`).
 - Função chamada com argumentos que o C antigo do chamador omitia (`func_8009ACAC();`): corrija o chamador ou acrescente parâmetro não usado (STITSHOP `func_8008B60C`, STGDGLAB `func_8008820C`).
+- **Cópia `move s7,v1` da base** (`lui v1; addiu v1; lw v0,0x2718(v1); ...; move s7,v1`) aparece em várias quase (STFGTREP `func_80083404`, STDGNAME `func_80083668`, STPLNMET `func_80087190`): nem local com inicializador, nem símbolo direto, nem reatribuição dentro do laço reproduziram. Bom alvo de estudo (provavelmente o invariante içado do laço com o primeiro uso já em `v1`).
 - Quase (em `wip/ovl/`), quase todas só por registradores: WSTAG226/212 `o`/`i` trocados (permuter zerou a 226 só com `if (i) {...} else {igual}`), WSTAG526 `func_800A64FC` (permuter 105), STSTATUS `func_8008C1C0`/`func_80084F54` (o `&buf` ou a base vai para um `s`-reg; mesmo problema da `func_80083914`), STDGNAME `func_80083668` (cópia `move s4,v0` da base; permuter 315), SOUNDTST `func_800848BC` (`i`/ponteiro; permuter 60), FIELDSTG `func_800853F8` (criador de eventos; o giv sai em `p+10` em vez de `p+8`; permuter 185), WSTAG800 `func_800A6688` (`v0`/`v1` nos decrementos; permuter 280), CARDGAME `func_8009403C`, STPLNMET `func_80087190`, STSTATUS `func_8009A3E8`, WSTAG415 `func_800A5FA8`, STGDGLAB `func_8008E4CC`.
 
 ### Notas da decompilação manual (2026-11-09, 4ª sessão)

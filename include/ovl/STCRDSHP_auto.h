@@ -4,6 +4,7 @@
 
 /* funcoes ja decompiladas */
 void func_8008300C(u8 *o, u8 **w);
+void func_800832C8(u8 *o, u8 **w, s32 on);
 void func_800835B8(u8 *o, u8 **w, s32 on);
 void func_800843C0(u8 *o);
 void func_800852CC(u8 *o, s32 b);
@@ -43,7 +44,6 @@ s32 func_8001B364();
 s32 func_8001EBF8();
 s32 func_8001F648();
 s32 func_8001FFA8();
-s32 func_800832C8();
 s32 func_80083780();
 s32 func_80083BA8();
 s32 func_800844B8();
