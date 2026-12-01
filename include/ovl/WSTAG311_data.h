@@ -17,5 +17,7 @@ extern s16 D_800A8150[];
 extern s16 D_800A8174[];
 extern s16 D_800A8194[];
 extern s16 D_800A81B0[];
+extern s16 D_800A8418[];
+extern s16 D_800A8430[];
 
 #endif /* WSTAG311_DATA_H */

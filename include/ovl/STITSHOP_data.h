@@ -18,5 +18,7 @@ extern s32 D_8008D1B4[];
 extern s32 D_8008D1AC[];
 extern s32 D_8008D1B8[];
 extern s32 D_8008D1BC[];
+extern s32 D_80044F5C[];
+extern s32 D_80042B9C;
 
 #endif /* STITSHOP_DATA_H */

@@ -23,5 +23,7 @@ extern W745Ent D_800A7700[];
 extern AnimEnt4 D_800A7658[];
 extern AnimEnt4 D_800A76A4[];
 extern AnimEnt4 *D_800A76F0[];
+extern s16 D_800A7730[];
+extern s16 D_800A7748[];
 
 #endif /* WSTAG800_DATA_H */

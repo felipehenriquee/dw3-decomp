@@ -236,7 +236,66 @@ s32 func_800A7034(s32 x, s32 y, s32 w, s32 h) {
     return r[1] + r[3] >= y;
 }
 
-INCLUDE_ASM("asm/ovl/WSTAG311/nonmatchings/WSTAG311", func_800A70F8);
+void func_800A70F8(u8 *o) {
+    u8 *p = (*(u8 *(**)(s32))&D_8004DF8C)(0x1002);
+    s32 f;
+    s32 v;
+    switch (*(s32 *)(o + 0xC)) {
+    case 0:
+    default:
+        *(s32 *)(o + 4) = *(s32 *)(o + 0x54);
+        *(s32 *)(o + 8) = *(s32 *)(o + 0x58);
+        *(s16 *)(o + 0x5C) = 0;
+        *(s16 *)(o + 0x5E) = D_800A8430[1];
+        *(s16 *)(o + 0x60) = 0;
+        *(s16 *)(o + 0x62) = D_800A8418[1];
+        (*(void (**)(u8 *))(o + 0x38))(o);
+        break;
+    case 1:
+        *(s16 *)(o + 0x64) = *(s16 *)(o + 0x50);
+        *(s16 *)(o + 0x66) = func_800A6E2C((s16 *)(o + 0x60), D_800A8418, 0, 0);
+        if (*(s16 *)(o + 0x64) != 0 && func_800A7034(*(s32 *)(o + 0x54), *(s32 *)(o + 0x58), 0x20, 0x20) != 0) {
+            (*(void (**)(u8 *, void *, u8 *, s32, s32))(p + 0x14C))(p, func_800A6F4C, o, *(s32 *)(o + 0x58), 0);
+        }
+        break;
+    case 2:
+        if (*(s32 *)(o + 0x10) == 0) {
+            *(s16 *)(o + 0x5C) = 0;
+            *(s16 *)(o + 0x5E) = D_800A8430[1];
+            *(s16 *)(o + 0x60) = 0;
+            *(s16 *)(o + 0x62) = D_800A8418[1];
+            (*(void (**)(u8 *, s32))(o + 0x2C))(o, 1);
+        }
+        *(s16 *)(o + 0x64) = *(s16 *)(o + 0x50);
+        *(s16 *)(o + 0x66) = func_800A6E2C((s16 *)(o + 0x60), D_800A8418, 0, 0);
+        f = 0;
+        v = ((s32 (*)(s16 *, s16 *, s32, s32))func_800A6E2C)((s16 *)(o + 0x5C), D_800A8430, 1, 0);
+        switch (v) {
+        case 0xFF:
+            *(s16 *)(o + 0x68) = 0;
+            f = 1;
+            break;
+        case 0x12C:
+            *(s16 *)(o + 0x68) = 0;
+            break;
+        default:
+            *(s16 *)(o + 0x68) = *(s16 *)(o + 0x50) + v;
+            break;
+        }
+        if (f) {
+            (*(void (**)(u8 *, s32))(o + 0x28))(o, 1);
+        }
+        if (*(s16 *)(o + 0x64) != 0 && func_800A7034(*(s32 *)(o + 0x54), *(s32 *)(o + 0x58), 0x20, 0x20) != 0) {
+            (*(void (**)(u8 *, void *, u8 *, s32, s32))(p + 0x14C))(p, func_800A6F4C, o, *(s32 *)(o + 0x58), 0);
+        }
+        if (*(s16 *)(o + 0x68) != 0 && func_800A7034(*(s32 *)(o + 0x54), *(s32 *)(o + 0x58) - 0x20, 0x20, 0x40) != 0) {
+            (*(void (**)(u8 *, void *, u8 *, s32, s32))(p + 0x14C))(p, func_800A6F4C, o, *(s32 *)(o + 0x58) + 0x12, 1);
+        }
+        break;
+    case 3:
+        break;
+    }
+}
 
 /* cria o objeto de func_800A70F8 com posicao (x, y) e parametro p */
 u8 *func_800A7388(s32 x, s32 y, s32 p) {

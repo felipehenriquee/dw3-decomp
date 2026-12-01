@@ -21,5 +21,6 @@ extern s16 *D_800A8518[];
 extern u8 D_800A83C0[];
 extern s32 D_8004DE10[];
 extern u8 *D_800A8E14[];
+extern s32 D_8004DF98[];
 
 #endif /* WSTAG780_DATA_H */

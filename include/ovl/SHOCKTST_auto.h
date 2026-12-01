@@ -9,6 +9,7 @@ void func_80082EC4(s32 unused, u8 **w, u32 k);
 s32 func_80083064(u8 *o, u8 **w);
 void func_80083274(u8 *o, u8 *b, s32 n);
 void func_8008332C(u8 *o, u8 *b, s32 n);
+s32 func_80083B2C(u8 *o, u8 **w, s32 unused, u8 *v, u8 two);
 Obj *func_8008436C(s32 n);
 Obj *func_8008499C(void);
 
@@ -23,7 +24,6 @@ s32 func_800250DC();
 s32 func_800833C0();
 s32 func_800835F4();
 s32 func_800836C0();
-s32 func_80083B2C();
 s32 func_80083DB4();
 s32 func_80083EA4();
 s32 func_800842E0();

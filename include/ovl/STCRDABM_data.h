@@ -12,5 +12,6 @@ extern s32 D_8005CCA8[];
 extern s32 D_80048D34[];
 extern s32 D_80085A64[];
 extern s32 D_80085A68[];
+extern s32 D_80044F4C[];
 
 #endif /* STCRDABM_DATA_H */

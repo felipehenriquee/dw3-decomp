@@ -17,6 +17,7 @@ Obj *func_800A6914(void);
 void func_800A6940(u8 *o, Obj **w);
 Obj *func_800A69D8(void);
 void func_800A6A04(void *arg0, void *arg1);
+void func_800A6B4C(u8 *o);
 void func_800A6DC4(u8 *o, u8 *x);
 void func_800A6F40(u8 *o, s32 k);
 u8 *func_800A6F8C(s32 arg0);
@@ -36,7 +37,6 @@ s32 func_8001F648();
 s32 func_800853F8();
 s32 func_800A5DE0();
 s32 func_800A61C8();
-s32 func_800A6B4C();
 s32 func_800A6FBC();
 
 /* dados acessados via $gp */

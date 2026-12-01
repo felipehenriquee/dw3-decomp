@@ -33,5 +33,11 @@ extern s32 D_8004DF9C[];
 extern s32 D_8004B440[];
 extern s32 D_8004B7D0[];
 extern s32 D_80055C64[];
+extern Pair32 D_80087D88[];
+extern u8 D_80087DA0[][4];
+extern s32 D_8004B370[];
+extern s32 D_8004DE08[];
+extern S32x3 D_80087C98[];
+extern s16 D_80087DDC[], D_80087E20[], D_80087E74[], D_80087F2C[], D_80087FF8[], D_800880F4[], D_8008816C[], D_800881BC[];
 
 #endif /* STDWTITL_DATA_H */

@@ -521,7 +521,65 @@ void func_80089214(void) {
 
 INCLUDE_ASM("asm/ovl/FIGHTSTG/nonmatchings/FIGHTSTG", func_8008921C);
 
-INCLUDE_ASM("asm/ovl/FIGHTSTG/nonmatchings/FIGHTSTG", func_800893DC);
+void func_800893DC(u8 *o) {
+    s16 *p;
+    s32 i;
+    u8 *x;
+    switch (*(s32 *)(o + 0xC)) {
+    case 0:
+    default:
+        *(s32 *)(o + 0x70) = *(*(s16 **)(o + 0x50))++;
+        *(s32 *)(o + 0x74) = *(*(s16 **)(o + 0x50))++;
+        *(s32 *)(o + 0x78) = *(*(s16 **)(o + 0x50))++;
+        for (i = 0; i < 9; i++) {
+            *(s16 *)(o + i * 2 + 0x7C) = *(*(s16 **)(o + 0x50))++;
+        }
+        (*(void (**)(u8 *))(o + 0x38))(o);
+    case 1:
+        p = *(s16 **)(o + 0x50) + *(s32 *)(o + 0x6C) * *(s32 *)(o + 0x74);
+        if (*(s32 *)(o + 0x70) & 1) {
+            *(s16 *)(o + 0x7C) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 2) {
+            *(s16 *)(o + 0x7E) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 4) {
+            *(s16 *)(o + 0x80) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 8) {
+            *(s16 *)(o + 0x82) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 0x10) {
+            *(s16 *)(o + 0x84) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 0x20) {
+            *(s16 *)(o + 0x86) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 0x40) {
+            *(s16 *)(o + 0x88) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 0x80) {
+            *(s16 *)(o + 0x8A) = *p++;
+        }
+        if (*(s32 *)(o + 0x70) & 0x100) {
+            *(s16 *)(o + 0x8C) = *p;
+        }
+        if (*(s16 *)(o + 0x84) != 0 && *(s16 *)(o + 0x86) != 0) {
+            x = ((u8 *(*)(s32))D_8004DF8C[0])(*(s32 *)(o + 0x68));
+            (*(void (**)(u8 *, void *, u8 *))(x + 0x150))(x, func_8008921C, o);
+        }
+        *(s32 *)(o + 0x6C) += D_800A4464;
+        if (*(s32 *)(o + 0x6C) >= *(s32 *)(o + 0x78)) {
+            (*(void (**)(u8 *, s32))(o + 0x28))(o, 2);
+        }
+        break;
+    case 2:
+        (*(void (**)(u8 *))(o + 0x38))(o);
+        break;
+    case 3:
+        break;
+    }
+}
 
 u8 *func_8008966C(s32 a, S16x4 *p, s32 c, Pair32 *q, s32 e) {
     u8 *o = (u8 *)func_80014504(func_800893DC, 0x90, 0);

@@ -642,7 +642,37 @@ void *func_80088CA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 INCLUDE_ASM("asm/ovl/FIELDSTG/nonmatchings/FIELDSTG", func_80088D38);
 
-INCLUDE_ASM("asm/ovl/FIELDSTG/nonmatchings/FIELDSTG", func_80088EEC);
+void func_80088EEC(u8 *o, s32 tex, s32 k) {
+    struct {
+        u8 pad0[0x74];
+        void (*fn74)(s32, s32);
+        void (*fn78)(s32, s32);
+        u8 pad7C[4];
+        void (*fn80)(s32, s32);
+        void (*fn84)(s32, s32, s32, s32);
+        void (*fn88)(s32);
+        u8 pad8C[0x10];
+        void (*fn9C)(u8 *);
+    } g;
+    Rec18 *e = *(Rec18 **)(o + 0x54) + k;
+    if (*(s32 *)(o + 0xC) == 1) {
+        func_8001F648(&g);
+        g.fn78(0, 0x1F0);
+        g.fn80(tex, e->b[3]);
+        if (e->b[1] != 0xFF) {
+            g.fn74(0x140, 0x100);
+            g.fn88(e->b[9]);
+            if (D_80099D80[0x3B] != 0) {
+                g.fn9C(D_80099D80 + 0x38);
+            }
+            g.fn84(((s32 (*)(s32))D_80044F5C[0])(*(s32 *)(o + 0x50)), e->b[4], (s16)e->h[5], (s16)e->h[6]);
+        } else {
+            g.fn74(0x200, 0x100);
+            g.fn88(e->b[9]);
+            g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1600000), e->b[4], (s16)e->h[5], (s16)e->h[6]);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/ovl/FIELDSTG/nonmatchings/FIELDSTG", func_80089038);
 

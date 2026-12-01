@@ -14,6 +14,7 @@ void *func_800A6418(s32 arg0);
 s16 func_800A6474(s16 *st, s16 *tbl, s32 once, s32 depth);
 void func_800A6594(u8 *o, s32 tex, s32 i);
 s32 func_800A667C(s32 x, s32 y, s32 w, s32 h);
+void func_800A6740(u8 *o);
 u8 *func_800A69D0(s32 x, s32 y, s32 p);
 s32 func_800A6A2C(void);
 s32 func_800A6A90(void);
@@ -27,7 +28,6 @@ s32 func_800143DC();
 s32 func_80014504();
 s32 func_8001F648();
 s32 func_800A5F00();
-s32 func_800A6740();
 
 /* dados acessados via $gp */
 

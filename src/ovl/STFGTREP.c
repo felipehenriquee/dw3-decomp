@@ -237,7 +237,55 @@ void func_80084B98(void *arg0, void *arg1) {
     M2C_FIELD(temp_v0, M2C_UNK (**)(s32, M2C_UNK), 0x160)(temp_v0, 2);
 }
 
-INCLUDE_ASM("asm/ovl/STFGTREP/nonmatchings/STFGTREP", func_80084C20);
+void func_80084C20(u8 *o) {
+    CgGfx g;
+    u8 *t;
+    s32 k;
+    if (*(s32 *)(o + 0x74) != 0) {
+        u8 *d = D_8004DE10;
+        if ((*(s32 (**)(void))(d + 0x188))() - *(s32 *)(o + 0x78) >= 5) {
+            *(s32 *)(o + 0x78) = (*(s32 (**)(void))(d + 0x188))();
+            if (++*(s32 *)(o + 0x7C) >= 5) {
+                *(s32 *)(o + 0x7C) = 0;
+            }
+        }
+        func_8001F648(&g);
+        g.fn74(0x140, 0);
+        g.fn7C(*(s32 *)(o + 0x50), *(s32 *)(o + 0x54) - 2);
+        g.fn88(*(s32 *)(o + 0x7C));
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x2860000), 0xA, 0x123, 0xD0);
+    }
+    func_8001F648(&g);
+    g.fn74(0x280, 0);
+    g.fn7C(*(s32 *)(o + 0x50), *(s32 *)(o + 0x54));
+    k = 0;
+    if (*(s32 *)(o + 0x5C) != 0) {
+        if (++*(s32 *)(o + 0x58) < 0x60) {
+            k = *(s32 *)(o + 0x58);
+        }
+        *(s32 *)(o + 0x58) = k;
+        *(s32 *)(o + 0x5C) = 0;
+    } else {
+        *(s32 *)(o + 0x5C) = 1;
+    }
+    t = (u8 *)D_80044B38;
+    g.fn84((*(s32 (**)(s32))(t + 0x424))(0x79F0000), 0x1E, *(s32 *)(o + 0x58), *(s32 *)(o + 0x58));
+    g.fn7C(*(s32 *)(o + 0x50), *(s32 *)(o + 0x54) - 1);
+    if (*(s32 *)(o + 0x88) != 0) {
+        if (*(s32 *)(o + 0x88) != 0x1000) {
+            g.fn8C(*(s32 *)(o + 0x88), 0x1000, 0x1000);
+            g.fn94(0, 0x18);
+        }
+        g.fn84((*(s32 (**)(s32))(t + 0x424))(0x79F0000), 0x21, 0, 0xF);
+    }
+    if (*(s32 *)(o + 0x98) != 0) {
+        g.fn8C(0x1000, *(s32 *)(o + 0x98), 0x1000);
+        if (*(s32 *)(o + 0x98) != 0x1000) {
+            g.fn94(0xA0, 0xCE);
+        }
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x79F0000), 0x1D, 0xB, 0xBC);
+    }
+}
 
 INCLUDE_ASM("asm/ovl/STFGTREP/nonmatchings/STFGTREP", func_80084EC4);
 

@@ -484,7 +484,38 @@ INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_80089274);
 
 INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_80089A44);
 
-INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_80089E2C);
+void func_80089E2C(u8 *o, u8 **w, s32 on) {
+    u8 *t;
+    s8 *d;
+    s32 v;
+    if (on != 0) {
+        t = (u8 *)D_80044B38;
+        (*(void (**)(u8 *, s32, s32))(w[0] + 0x114))(w[0], (*(s32 (**)(s32))(t + 0x414))(D_8005CCA8[0] + 0x6A), *(s32 *)(o + 0x1E4));
+        (*(void (**)(u8 *, s32, s32))(w[1] + 0x114))(w[1], (*(s32 (**)(s32))(t + 0x414))(D_8005CCA8[0] + 0x71), 6);
+        d = (s8 *)D_80048D34;
+        (*(void (**)(u8 *, s32, s32))(w[2] + 0x118))(w[2], 0, (*(s32 *)(o + 0x1E4) + d)[0x20F]);
+        (*(void (**)(u8 *, s32))(w[2] + 0x148))(w[2], 1);
+        (*(void (**)(u8 *, s32, s32))(w[3] + 0x114))(w[3], (*(s32 (**)(s32))(t + 0x414))(D_8005CCA8[0] + 0x71), 7);
+        (*(void (**)(u8 *, s32, s32))(w[4] + 0x118))(w[4], 0, (*(s32 *)(o + 0x1E4) + d)[0x7C]);
+        (*(void (**)(u8 *, s32))(w[4] + 0x148))(w[4], 1);
+        (*(void (**)(u8 *, s32, s32))(w[5] + 0x114))(w[5], (*(s32 (**)(s32))(t + 0x414))(D_8005CCA8[0] + 0x71), 2);
+        if (*(s32 *)(o + 0x58) == 0) {
+            v = *(u16 *)(((u8 *(*)(s32))D_80042B98)(*(s32 *)(o + 0x1E4)) + 4);
+        } else {
+            v = *(u16 *)(((u8 *(*)(s32))D_80042B98)(*(s32 *)(o + 0x1E4)) + 6);
+        }
+        (*(void (**)(u8 *, s32, s32))(w[6] + 0x118))(w[6], 0, v * *(s32 *)(o + 0x1E8));
+        (*(void (**)(u8 *, s32))(w[6] + 0x148))(w[6], 1);
+    } else {
+        (*(void (**)(u8 *, s32))(w[0] + 0x144))(w[0], 0);
+        (*(void (**)(u8 *, s32))(w[1] + 0x144))(w[1], 0);
+        (*(void (**)(u8 *, s32))(w[2] + 0x144))(w[2], 0);
+        (*(void (**)(u8 *, s32))(w[3] + 0x144))(w[3], 0);
+        (*(void (**)(u8 *, s32))(w[4] + 0x144))(w[4], 0);
+        (*(void (**)(u8 *, s32))(w[5] + 0x144))(w[5], 0);
+        (*(void (**)(u8 *, s32))(w[6] + 0x144))(w[6], 0);
+    }
+}
 
 INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_8008A0D0);
 
@@ -547,7 +578,74 @@ INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_8008A758);
 
 INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_8008ADEC);
 
-INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_8008AF68);
+void func_8008AF68(u8 *o, s32 a) {
+    CgGfx g;
+    s32 i;
+    s32 y;
+    u8 *d;
+    u8 *f;
+    switch (*(s32 *)(o + 0xC)) {
+    case 0:
+    default:
+        (*(void (**)(u8 *))(o + 0x38))(o);
+        i = 0;
+        d = (u8 *)D_80048D34;
+        for (; i < 3; i++) {
+            if ((*(s32 (**)(s32))(d + 0x2718))(i) >= 0) {
+                *(s32 *)(o + 0x60) += 1;
+            }
+        }
+        func_80089A44(o, a);
+        *(s32 *)(o + 0x1F4) = 10;
+        *(s32 *)(o + 0x204) = 10;
+        *(s32 *)(o + 0x214) = 10;
+        *(s32 *)(o + 0x224) = 10;
+        if (*(s32 *)(o + 0x58) == 0) {
+            f = (u8 *)&D_80042B98;
+            if ((*(s32 (**)(s32, s32))(f + 8))(*(s32 *)(o + 0x1E4), 3) != 0 || (*(s32 (**)(s32, s32))(f + 8))(*(s32 *)(o + 0x1E4), 4) != 0 || (*(s32 (**)(s32, s32))(f + 8))(*(s32 *)(o + 0x1E4), 5) != 0) {
+                *(s32 *)(o + 0x1EC) = 1;
+            }
+        }
+        break;
+    case 1:
+        if (*(s32 *)(o + 0x58) == 0) {
+            func_8008A758(o, a);
+            func_8008A450(o, a);
+        } else {
+            func_8008ADEC(o, a);
+        }
+        y = *(s32 *)(o + 0x58) * 40;
+        func_8001F648(&g);
+        g.fn7C(*(s32 *)(o + 0x50), *(s32 *)(o + 0x54) - 1);
+        g.fn74(0x280, 0x100);
+        if (*(s32 *)(o + 0x1FC) != 0) {
+            if (*(s32 *)(o + 0x1FC) != 0x1000) {
+                g.fn8C(*(s32 *)(o + 0x1FC), 0x1000, 0x1000);
+                g.fn94(0x140, y + 0x81);
+            } else {
+                s32 v;
+                g.fn74(0x140, 0);
+                v = ((s32 (*)(s32))D_80044F5C[0])(0x2860000);
+                g.fn84(v, ((s32 (*)(s32))D_80042B9C)(*(s32 *)(o + 0x1E4)), 0x16, y - -(*(s32 *)(o + 0x58) * 2 + 0x73));
+            }
+            g.fn74(0x280, 0x100);
+            g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x4020000), 0xE, 0xF, y - -(*(s32 *)(o + 0x58) * 2 + 0x6C));
+        }
+        if (*(s32 *)(o + 0x21C) != 0) {
+            if (*(s32 *)(o + 0x21C) != 0x1000) {
+                g.fn8C(0x1000, *(s32 *)(o + 0x21C), 0x1000);
+                g.fn94(0xA0, y + 0xAE);
+            } else {
+                g.fn8C(0x1000, 0x1000, 0x1000);
+            }
+            g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x4020000), 3, 0, y + 0x9C);
+        }
+        break;
+    case 2:
+    case 3:
+        break;
+    }
+}
 
 void func_8008B29C(void *arg0, s32 arg1, s32 arg2) {
     s32 temp_s1;
@@ -631,7 +729,60 @@ void func_8008B524(void *arg0, void *arg1) {
     M2C_FIELD(temp_v0, M2C_UNK (**)(s32, M2C_UNK), 0x80)(temp_v0, 0);
 }
 
-INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_8008B60C);
+void func_8008B60C(u8 *o, u8 *unused) {
+    CgGfx g;
+    s32 k;
+    func_8001F648(&g);
+    g.fn7C(*(s32 *)(o + 0x50), 1);
+    g.fn74(0x280, 0x100);
+    if (*(s32 *)(o + 0x70) != 0) {
+        if (*(s32 *)(o + 0x70) != 0x1000) {
+            g.fn8C(*(s32 *)(o + 0x70), 0x1000, 0x1000);
+            g.fn94(0x57, 0x19);
+        }
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x4020000), 1, 0x16, 0x12);
+    }
+    if (*(s32 *)(o + 0x80) != 0) {
+        if (*(s32 *)(o + 0x80) != 0x1000) {
+            g.fn8C(*(s32 *)(o + 0x80), 0x1000, 0x1000);
+            g.fn94(0x140, 0x18);
+        } else {
+            g.fn8C(0x1000, 0x1000, 0x1000);
+        }
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x4020000), 2, 0xD6, 0xF);
+    }
+    if (*(s32 *)(o + 0x90) != 0) {
+        if (*(s32 *)(o + 0x90) != 0x1000) {
+            g.fn8C(*(s32 *)(o + 0x90), 0x1000, 0x1000);
+            g.fn94(0x140, 0x3B);
+        } else {
+            g.fn8C(0x1000, 0x1000, 0x1000);
+        }
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x4020000), 5, 0xA9, 0x26);
+    }
+    if (*(s32 *)(o + 0xA0) != 0) {
+        if (*(s32 *)(o + 0xA0) != 0x1000) {
+            g.fn8C(*(s32 *)(o + 0xA0), 0x1000, 0x1000);
+            g.fn94(0x140, 0xD2);
+        } else {
+            g.fn8C(0x1000, 0x1000, 0x1000);
+        }
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x4020000), 0, 0xC6, 0xC4);
+    }
+    g.fn7C(*(s32 *)(o + 0x50), 7);
+    if (*(s32 *)(o + 0x5C) != 0) {
+        k = 0;
+        if (++*(s32 *)(o + 0x58) < 0x60) {
+            k = *(s32 *)(o + 0x58);
+        }
+        *(s32 *)(o + 0x58) = k;
+        *(s32 *)(o + 0x5C) = 0;
+    } else {
+        *(s32 *)(o + 0x5C) = 1;
+    }
+    g.fn8C(0x1000, 0x1000, 0x1000);
+    g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x4020000), 0x14, *(s32 *)(o + 0x58), *(s32 *)(o + 0x58));
+}
 
 INCLUDE_ASM("asm/ovl/STITSHOP/nonmatchings/STITSHOP", func_8008B908);
 

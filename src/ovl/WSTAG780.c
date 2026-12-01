@@ -283,7 +283,59 @@ void func_800A6A04(void *arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("asm/ovl/WSTAG780/nonmatchings/WSTAG780", func_800A6B4C);
+void func_800A6B4C(u8 *o) {
+    struct {
+        u8 pad0[0x74];
+        void (*fn74)(s32, s32);
+        void (*fn78)(s32, s32);
+        void (*fn7C)(s32, s32);
+        u8 pad80[4];
+        void (*fn84)(s32, s32, s32, s32);
+        void (*fn88)(s32);
+        u8 pad8C[0xA0 - 0x8C];
+    } g;
+    func_8001F648(&g);
+    g.fn7C(0x1002, 2);
+    g.fn74(0x140, 0x100);
+    g.fn78(0, 0x1F0);
+    g.fn88((((s32 (*)(void))D_8004DF98[0])() >> 1) & 1);
+    switch (*(s32 *)(o + 0x50)) {
+    case 0:
+    default:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x44, 0xC6, 0xB3);
+        break;
+    case 1:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x45, 0xC6, 0xBC);
+        break;
+    case 2:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x46, 0xC6, 0xC4);
+        break;
+    }
+    switch (*(s32 *)(o + 0x50)) {
+    case 0:
+    default:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x44, 0x156, 0xFB);
+        break;
+    case 1:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x45, 0x156, 0x104);
+        break;
+    case 2:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x46, 0x156, 0x10C);
+        break;
+    }
+    switch (*(s32 *)(o + 0x54)) {
+    case 0:
+    default:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x41, 0xEA, 0xB3);
+        break;
+    case 1:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x42, 0xEA, 0xBC);
+        break;
+    case 2:
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x1C50000), 0x43, 0xEA, 0xC4);
+        break;
+    }
+}
 
 void func_800A6DC4(u8 *o, u8 *x) {
     switch (*(s32 *)(o + 0xC)) {

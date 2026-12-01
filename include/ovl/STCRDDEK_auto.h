@@ -34,6 +34,7 @@ void func_80088880(void *arg0, s32 arg1, s32 arg2);
 void func_80088894(void *arg0, s32 arg1, s32 arg2);
 void func_800888A8(void *arg0, s32 arg1);
 Obj *func_80088AC8(void);
+void func_80088E74(u8 *o);
 void func_8008924C(DkCnt74 *o);
 void func_80089E98(u8 *o, u8 **w);
 Obj *func_8008A0B8(void);
@@ -64,7 +65,6 @@ s32 func_80087788();
 s32 func_800888B0();
 s32 func_80088B34();
 s32 func_80088D24();
-s32 func_80088E74();
 s32 func_80089354();
 s32 strlen();
 

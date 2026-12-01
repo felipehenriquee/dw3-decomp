@@ -14,5 +14,7 @@ extern s32 D_80099D8C;
 extern s32 D_80044F5C[];
 extern Rec18 *D_80099D90;
 extern s16 D_800A711C[];
+extern s16 D_800A71DC[];
+extern s16 D_800A71F4[];
 
 #endif /* WSTAG820_DATA_H */

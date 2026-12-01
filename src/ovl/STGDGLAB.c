@@ -181,7 +181,43 @@ void *func_80085408(void *arg0) {
     return temp_v0;
 }
 
-INCLUDE_ASM("asm/ovl/STGDGLAB/nonmatchings/STGDGLAB", func_80085470);
+void func_80085470(u8 *o, u8 **w) {
+    s32 i;
+    u8 **p;
+    u8 *b;
+    u8 *q;
+    for (i = 0; i < 10; i++) {
+        w[i] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, (s16)((i % 2) * 0x85 + 0x27), (s16)((i / 2) * 14 + 0x16));
+    }
+    w[10] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0x5B, 0x6A);
+    w[11] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0xF5, 0x6A);
+    w[31] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0x12D, 0x6A);
+    for (i = 0; i < 6; i++) {
+        w[i + 12] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0xC2, (s16)(i * 14 + 0x8B));
+    }
+    for (i = 0; i < 6; i++) {
+        w[i + 18] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0x7D, (s16)(i * 14 + 0x7F));
+    }
+    for (i = 0; i < 7; i++) {
+        b = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0xA7, (s16)(i * 14 + 0x7F));
+        q = (u8 *)w + (i * 4 + 0x18);
+        *(u8 **)(q + 0x48) = b;
+    }
+    p = *(u8 ***)(o + 0x24);
+    for (i = 0; i < *(s32 *)(o + 0x20) - 3; i++, p++) {
+        if (*p != 0) {
+            (*(void (**)(u8 *, s32))(*p + 0x15C))(*p, *(s32 *)(o + 0x54) - 1);
+        }
+    }
+    w[38] = (u8 *)func_8001B364(*(s16 *)(o + 0x50), *(s32 *)(o + 0x54) - 1, 0x1A, 0x16);
+    (*(void (**)(u8 *, s32))(w[38] + 0x80))(w[38], 0);
+    w[37] = (u8 *)func_8001B364(*(s16 *)(o + 0x50), *(s32 *)(o + 0x54) - 3, 0x9A, 0x83);
+    (*(void (**)(u8 *, s32))(w[37] + 0x80))(w[37], 0);
+    for (i = 0; i < 4; i++) {
+        w[i + 33] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0xA7, (s16)(i * 14 + 0x83));
+    }
+    w[32] = (u8 *)func_8001AE38(*(s16 *)(o + 0x50), 1, 0x14, 0xC3);
+}
 
 INCLUDE_ASM("asm/ovl/STGDGLAB/nonmatchings/STGDGLAB", func_80085730);
 
@@ -258,7 +294,62 @@ INCLUDE_ASM("asm/ovl/STGDGLAB/nonmatchings/STGDGLAB", func_80087248);
 
 INCLUDE_ASM("asm/ovl/STGDGLAB/nonmatchings/STGDGLAB", func_80087600);
 
-INCLUDE_ASM("asm/ovl/STGDGLAB/nonmatchings/STGDGLAB", func_8008820C);
+void func_8008820C(u8 *o, u8 *unused) {
+    CgGfx g;
+    u8 *t;
+    func_8001F648(&g);
+    g.fn7C(*(s32 *)(o + 0xB4), *(s32 *)(o + 0xB8));
+    if (*(s32 *)(o + 0xAC) != 0) {
+        g.fn7C(*(s32 *)(o + 0xB4), 1);
+        if (*(s32 *)(o + 0xAC) != 0x1000) {
+            g.fn8C(*(s32 *)(o + 0xAC), 0x1000, 0x1000);
+            g.fn94(0x140, 0xBE);
+        }
+        g.fn74(0x280, 0x100);
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x2C50000), 0x25, 0x92, 0xB0);
+    }
+    if (*(s32 *)(o + 0x5C) != 0x1000) {
+        g.fn8C(*(s32 *)(o + 0x5C), 0x1000, 0x1000);
+        g.fn94(0, 0x7F);
+    } else {
+        g.fn8C(0x1000, 0x1000, 0x1000);
+    }
+    g.fn74(0x140, 0);
+    t = (u8 *)D_80044B38;
+    g.fn84((*(s32 (**)(s32))(t + 0x424))(0x2860000), 0xF, 0, 0x4B);
+    g.fn74(0x280, 0x100);
+    g.fn84((*(s32 (**)(s32))(t + 0x424))(0x2C50000), 0x1F, 0, 0x4B);
+    if (*(s32 *)(o + 0x6C) != 0x1000) {
+        g.fn8C(*(s32 *)(o + 0x6C), 0x1000, 0x1000);
+        g.fn94(0x140, 0x2A);
+    } else {
+        g.fn8C(0x1000, 0x1000, 0x1000);
+    }
+    g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x2C50000), 0x22, 0x92, 0xF);
+    if (*(s32 *)(o + 0x7C) != 0x1000) {
+        g.fn8C(*(s32 *)(o + 0x8C), 0x1000, 0x1000);
+        g.fn94(0x140, 0x5C);
+    } else {
+        g.fn8C(0x1000, 0x1000, 0x1000);
+    }
+    g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x2C50000), 0x20, 0x92, 0x51);
+    if (*(s32 *)(o + 0x8C) != 0x1000) {
+        g.fn8C(*(s32 *)(o + 0x8C), 0x1000, 0x1000);
+        g.fn94(0x140, 0x87);
+    } else {
+        g.fn8C(0x1000, 0x1000, 0x1000);
+    }
+    g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x2C50000), 0x23, 0x92, 0x6C);
+    if (*(s32 *)(o + 0x9C) != 0) {
+        if (*(s32 *)(o + 0x9C) != 0x1000) {
+            g.fn8C(*(s32 *)(o + 0x9C), 0x1000, 0x1000);
+            g.fn94(0x140, 0xBE);
+        } else {
+            g.fn8C(0x1000, 0x1000, 0x1000);
+        }
+        g.fn84(((s32 (*)(s32))D_80044F5C[0])(0x2C50000), 0x25, 0x92, 0xB0);
+    }
+}
 
 void func_800885EC(u8 *o, s32 b) {
     switch (*(s32 *)(o + 0xC)) {

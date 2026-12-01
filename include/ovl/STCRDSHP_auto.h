@@ -3,6 +3,7 @@
 #define STCRDSHP_AUTO_H
 
 /* funcoes ja decompiladas */
+void func_8008300C(u8 *o, u8 **w);
 void func_800835B8(u8 *o, u8 **w, s32 on);
 void func_800843C0(u8 *o);
 void func_800852CC(u8 *o, s32 b);
@@ -24,6 +25,7 @@ void func_80087BDC(u8 *o, Obj **out);
 Obj *func_80087CD4(void);
 void func_80087E8C(u8 *a, u8 **w, s32 on);
 void func_80087FAC(u8 *a, u8 **w, s32 on);
+void func_800880C4(u8 *o);
 void func_80088AFC(u8 *o);
 void func_80088B50(u8 *o, s32 b);
 void func_80088E24(void);
@@ -41,7 +43,6 @@ s32 func_8001B364();
 s32 func_8001EBF8();
 s32 func_8001F648();
 s32 func_8001FFA8();
-s32 func_8008300C();
 s32 func_800832C8();
 s32 func_80083780();
 s32 func_80083BA8();
@@ -52,7 +53,6 @@ s32 func_8008627C();
 s32 func_8008674C();
 s32 func_80086DC4();
 s32 func_80087D00();
-s32 func_800880C4();
 s32 func_8008838C();
 s32 func_80088CA0();
 

@@ -138,7 +138,35 @@ INCLUDE_ASM("asm/ovl/SHOCKTST/nonmatchings/SHOCKTST", func_800835F4);
 
 INCLUDE_ASM("asm/ovl/SHOCKTST/nonmatchings/SHOCKTST", func_800836C0);
 
-INCLUDE_ASM("asm/ovl/SHOCKTST/nonmatchings/SHOCKTST", func_80083B2C);
+s32 func_80083B2C(u8 *o, u8 **w, s32 unused, u8 *v, u8 two) {
+    u8 *t;
+    if (two != 0) {
+        t = (u8 *)D_8004B7D0;
+        if ((((*(s32 (**)(s32))(t + 0x3F4))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 4)) & 1) || (((*(s32 (**)(s32))(t + 0x3F4))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 6)) & 1)) {
+            *v = 1 - *v;
+        }
+    } else {
+        t = (u8 *)D_8004B7D0;
+        if ((((*(s32 (**)(s32))(t + 0x3F4))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 4)) & 1)) {
+        *v = *v + 1;
+    } else if ((((*(s32 (**)(s32))(t + 0x3FC))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 4)) & 1)) {
+        *v = *v + 10;
+    } else if ((((*(s32 (**)(s32))(t + 0x3F4))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 6)) & 1)) {
+        *v = *v - 1;
+    } else if ((((*(s32 (**)(s32))(t + 0x3FC))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 6)) & 1)) {
+        *v = *v - 10;
+    }
+    }
+    func_80083274(o, (u8 *)w, *(s32 *)(o + 0x74));
+    t = (u8 *)D_8004B7D0;
+    if ((((*(s32 (**)(s32))(t + 0x3F4))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 0xD)) & 1)) {
+        return 1;
+    }
+    if ((((*(s32 (**)(s32))(t + 0x3F4))(0) >> (*(s32 (**)(s32, s32))(t + 0x408))(0, 0xE)) & 1)) {
+        return -1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/ovl/SHOCKTST/nonmatchings/SHOCKTST", func_80083DB4);
 

@@ -11,5 +11,7 @@ extern s32 D_80099D8C;
 extern s32 D_80044F5C[];
 extern struct opaque D_80048ABC;
 extern Ent0C D_800A67DC[];
+extern s16 D_800A6854[];
+extern s16 D_800A686C[];
 
 #endif /* WSTAG735_DATA_H */

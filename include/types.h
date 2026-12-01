@@ -527,4 +527,6 @@ typedef struct {
 
 typedef struct { u32 addr : 24; u32 len : 8; } PTag24;
 
+typedef struct { s32 a; s32 b; s32 c; } S32x3;
+
 #endif /* TYPES_H */
